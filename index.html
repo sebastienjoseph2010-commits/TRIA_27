@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TRIA</title>
+  <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0a0a0a">
+  <link rel="icon" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+</head>
+<body>
+  <div id="page-accueil">
+
+  <header>
+    <h1>TRIA</h1>
+    <p class="slogan">BUILD YOUR DISCIPLINE</p>
+    <p id="date-jour"></p>
+  </header>
+      <div id="rappel" class="rappel"></div>
+       <div id="bilan-pret" class="rappel cachee">Ton bilan de la semaine est prêt. Appuie ici pour le voir.</div>
+      <button id="bouton-alarme" class="bouton-valider">Régler une alarme</button>
+     <button id="bouton-sauvegarde" class="bouton-valider">Sauvegarde</button> 
+      <button id="bouton-bilan" class="bouton-valider">Bilan de la semaine</button>
+      <button id="bouton-calendrier" class="bouton-valider">Calendrier</button>
+      <button id="bouton-notes" class="bouton-valider">Notes</button>
+      <button id="bouton-objectifs" class="bouton-valider">Objectifs du mois</button>
+
+  <main>
+    <div class="carte" id="carte-guitare">
+      <h2>GUITARE</h2>
+      <p class="statut" id="statut-guitare">À faire</p>
+    </div>
+
+    <div class="carte" id="carte-sport">
+      <h2>SPORT</h2>
+      <p class="statut" id="statut-sport">À faire</p>
+    </div>
+
+    <div class="carte" id="carte-trading">
+      <h2>TRADING</h2>
+      <p class="statut" id="statut-trading">À faire</p>
+    </div>
+  </main>
+
+  <footer>
+    <p id="texte-progression">0/3 terminées</p>
+    <div class="barre">
+      <div class="barre-remplie" id="barre-remplie"></div>
+    </div>
+  </footer>
+
+    </div>
+
+<div id="page-guitare" class="cachee">
+  <button class="bouton-retour" id="retour-guitare">← Retour</button>
+  <h2 class="titre-page">GUITARE</h2>
+    <div class="barre-jour">
+    <button id="jour-precedent">‹</button>
+    <div class="jour-centre">
+      <span id="jour-affiche">Aujourd'hui</span>
+      <button id="jour-aujourdhui" class="cachee">Revenir à aujourd'hui</button>
+    </div>
+    <button id="jour-suivant">›</button>
+    </div>
+  
+  <div class="chrono">
+    <p id="chrono-phase">Prêt à commencer</p>
+    <p id="chrono-temps">30:00</p>
+    <div class="chrono-boutons">
+      <button id="chrono-demarrer">Démarrer</button>
+      <button id="chrono-reset">Remettre à zéro</button>
+    </div>
+    <p id="chrono-pratique">Pratiqué aujourd'hui : 0 min</p>
+  </div>
+
+  <div class="bloc" data-id="echauffement">
+    <span class="case"></span>
+    <div class="bloc-texte"><strong>Échauffement</strong><span>5 min</span></div>
+  </div>
+  <div class="bloc" data-id="technique">
+    <span class="case"></span>
+    <div class="bloc-texte"><strong>Exercice technique</strong><span>5 min</span></div>
+  </div>
+  <div class="bloc" data-id="travail">
+    <span class="case"></span>
+    <div class="bloc-texte"><strong>Travail</strong><span>20 min</span></div>
+  </div>
+
+  <h3 class="sous-titre">Historique</h3>
+  <div id="historique-guitare"></div>
+</div>
+  
+<div id="page-sport" class="cachee">
+  <button class="bouton-retour" id="retour-sport">← Retour</button>
+  <h2 class="titre-page">SPORT</h2>
+
+  <div class="barre-jour">
+    <button id="sport-precedent">‹</button>
+    <div class="jour-centre">
+      <span id="sport-jour-affiche">Aujourd'hui</span>
+      <button id="sport-aujourdhui" class="cachee">Revenir à aujourd'hui</button>
+    </div>
+    <button id="sport-suivant">›</button>
+  </div>
+
+  <div class="parties">
+    <button class="partie" data-id="Dos">Dos</button>
+    <button class="partie" data-id="Pectoraux">Pectoraux</button>
+    <button class="partie" data-id="Abdominaux">Abdominaux</button>
+    <button class="partie" data-id="Épaules">Épaules</button>
+    <button class="partie" data-id="Bras">Bras</button>
+    <button class="partie" data-id="Cuisses">Cuisses</button>
+    <button class="partie" data-id="Jambes">Jambes</button>
+  </div>
+
+  <button id="sport-valider" class="bouton-valider">Valider la séance</button>
+
+  <h3 class="sous-titre">Historique</h3>
+  <div id="historique-sport"></div>
+</div>
+
+  <div id="page-trading" class="cachee">
+  <button class="bouton-retour" id="retour-trading">← Retour</button>
+  <h2 class="titre-page">TRADING</h2>
+
+  <div class="barre-jour">
+    <button id="trading-precedent">‹</button>
+    <div class="jour-centre">
+      <span id="trading-semaine">Cette semaine</span>
+      <button id="trading-aujourdhui" class="cachee">Revenir à cette semaine</button>
+    </div>
+    <button id="trading-suivant">›</button>
+  </div>
+
+  <div class="semaine" id="trading-jours"></div>
+  <p id="trading-resume" class="statut"></p>
+      <div id="trading-detail">
+    <h3 class="sous-titre" id="trading-detail-titre">Aujourd'hui</h3>
+    <button id="trading-travaille" class="bouton-valider">Marquer comme travaillé</button>
+
+    <label class="etiquette">Temps passé (minutes)</label>
+    <input type="number" id="trading-minutes" min="0" inputmode="numeric">
+
+    <label class="etiquette">Leçon étudiée</label>
+    <input type="text" id="trading-lecon">
+
+    <label class="etiquette">Notions apprises</label>
+    <textarea id="trading-notions" rows="3"></textarea>
+
+    <label class="etiquette">Notes personnelles</label>
+    <textarea id="trading-notes" rows="3"></textarea>
+
+    <button id="trading-enregistrer" class="bouton-valider">Enregistrer</button>
+      </div>
+  </div>
+
+  <div id="page-sauvegarde" class="cachee">
+  <button class="bouton-retour" id="retour-sauvegarde">← Retour</button>
+  <h2 class="titre-page">SAUVEGARDE</h2>
+  <p id="sauvegarde-date" class="statut"></p>
+  <button id="sauvegarde-exporter" class="bouton-valider">Exporter mes données</button>
+      <button id="sauvegarde-copier" class="bouton-valider">Copier ma sauvegarde</button>
+
+  <h3 class="sous-titre">Importer</h3>
+  <label class="etiquette">Depuis un fichier</label>
+  <input type="file" id="sauvegarde-fichier" accept=".json,application/json">
+
+  <label class="etiquette">Ou coller le texte d'une sauvegarde</label>
+  <textarea id="sauvegarde-texte" rows="5"></textarea>
+  <button id="sauvegarde-importer" class="bouton-valider">Importer le texte collé</button>
+  </div>
+  <div id="page-bilan" class="cachee">
+  <button class="bouton-retour" id="retour-bilan">← Retour</button>
+  <h2 class="titre-page">BILAN</h2>
+
+  <div class="barre-jour">
+    <button id="bilan-precedent">‹</button>
+    <div class="jour-centre">
+      <span id="bilan-semaine">Cette semaine</span>
+      <button id="bilan-aujourdhui" class="cachee">Revenir à cette semaine</button>
+    </div>
+    <button id="bilan-suivant">›</button>
+  </div>
+
+  <div id="bilan-chiffres"></div>
+  </div>
+
+<div id="page-calendrier" class="cachee">
+  <button class="bouton-retour" id="retour-calendrier">← Retour</button>
+  <h2 class="titre-page">CALENDRIER</h2>
+
+  <div class="barre-jour">
+    <button id="cal-precedent">‹</button>
+    <div class="jour-centre">
+      <span id="cal-mois">Ce mois</span>
+      <button id="cal-aujourdhui" class="cachee">Revenir à ce mois</button>
+    </div>
+    <button id="cal-suivant">›</button>
+  </div>
+
+  <div class="cal-entetes">
+    <span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span>
+  </div>
+  <div class="cal-grille" id="cal-grille"></div>
+  <p class="cal-legende">
+    <i class="p-g"></i>Guitare <i class="p-s"></i>Sport <i class="p-t"></i>Trading
+  </p>
+
+  <div id="cal-detail"></div>
+</div>
+
+  <div id="page-notes" class="cachee">
+  <button class="bouton-retour" id="retour-notes">← Retour</button>
+  <h2 class="titre-page">NOTES</h2>
+
+  <label class="etiquette">Catégorie</label>
+  <select id="note-categorie">
+    <option value="idee">Idée</option>
+    <option value="difficulte">Difficulté</option>
+    <option value="objectif">Objectif personnel</option>
+  </select>
+
+  <label class="etiquette">Ta note</label>
+  <textarea id="note-texte" rows="4"></textarea>
+
+  <button id="note-ajouter" class="bouton-valider">Ajouter la note</button>
+  <button id="note-annuler" class="cachee">Annuler la modification</button>
+
+  <h3 class="sous-titre">Mes notes</h3>
+  <select id="note-filtre">
+    <option value="toutes">Toutes</option>
+    <option value="idee">Idées</option>
+    <option value="difficulte">Difficultés</option>
+    <option value="objectif">Objectifs personnels</option>
+  </select>
+  <div id="notes-liste"></div>
+</div>
+
+<div id="page-objectifs" class="cachee">
+  <button class="bouton-retour" id="retour-objectifs">← Retour</button>
+  <h2 class="titre-page">OBJECTIFS</h2>
+
+  <div class="barre-jour">
+    <button id="obj-precedent">‹</button>
+    <div class="jour-centre">
+      <span id="obj-mois">Ce mois</span>
+      <button id="obj-aujourdhui" class="cachee">Revenir à ce mois</button>
+    </div>
+    <button id="obj-suivant">›</button>
+  </div>
+
+  <p id="obj-resume" class="statut"></p>
+  <div id="obj-liste"></div>
+
+  <label class="etiquette">Nouvel objectif</label>
+  <input type="text" id="obj-texte" placeholder="Ex : être régulier dans le sport">
+
+  <label class="etiquette">Suivi</label>
+  <select id="obj-type">
+    <option value="guitare-jours">Guitare : jours complets (3 blocs)</option>
+    <option value="guitare-minutes">Guitare : minutes pratiquées</option>
+    <option value="sport-seances">Sport : séances</option>
+    <option value="trading-jours">Trading : jours travaillés</option>
+    <option value="manuel">Manuel (je règle avec le curseur)</option>
+  </select>
+
+  <div id="obj-cible-zone">
+    <label class="etiquette">Nombre à atteindre dans le mois</label>
+    <input type="number" id="obj-cible" min="1" inputmode="numeric">
+  </div>
+
+  <button id="obj-ajouter" class="bouton-valider">Ajouter l'objectif</button>
+</div>
+
+<script src="script.js"></script>
+<script src="storage.js"></script>
+<script src="statistics.js"></script>
+<script src="calendar.js"></script>
+<script src="notes.js"></script>
+<script src="objectifs.js"></script>
+  <script src="guitar.js"></script>
+<script src="modules/sport.js"></script>
+<script src="sport.js"></script>
+<script src="modules/trading.js?v=2"></script>
+<script src="trading.js?v=2"></script>
+</body>
+</html>
